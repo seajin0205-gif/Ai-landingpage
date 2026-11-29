@@ -5,12 +5,25 @@ import { useCopy } from "@/components/i18n/LocaleProvider";
 import { Button } from "@/components/ui/Button";
 
 function CtaBody({ text }: { text: string }) {
-  const breakAt = text.lastIndexOf("right");
-  if (breakAt === -1) return text;
+  const marker = "so a five-minute setup";
+  const at = text.indexOf(marker);
+  if (at === -1) return text;
+  const rest = text.slice(at);
+  const rightAt = rest.lastIndexOf("right");
   return (
     <>
-      {text.slice(0, breakAt)}
-      <span className="cta-subline-tail">{text.slice(breakAt)}</span>
+      {text.slice(0, at).trimEnd()}
+      <br />
+      <span className="cta-subline-rest">
+        {rightAt === -1 ? (
+          rest
+        ) : (
+          <>
+            {rest.slice(0, rightAt)}
+            <span className="cta-subline-tail">{rest.slice(rightAt)}</span>
+          </>
+        )}
+      </span>
     </>
   );
 }

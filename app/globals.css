@@ -1643,10 +1643,9 @@ body {
 }
 
 .cta-subline {
-  max-width: 42rem;
+  max-width: 48rem;
   font-size: clamp(16px, 2.2vw, 24px);
   line-height: 32px;
-  text-wrap: pretty;
 }
 
 .cta-subline-tail {
@@ -1654,15 +1653,8 @@ body {
 }
 
 @media (min-width: 880px) {
-  .cta-subline {
-    position: relative;
-    left: 50%;
-    width: max-content;
-    max-width: calc(100vw - 40px);
-    font-size: clamp(16px, 1.7vw, 22px);
-    line-height: 1.45;
+  .cta-subline-rest {
     white-space: nowrap;
-    transform: translateX(-50%);
   }
 }
 
