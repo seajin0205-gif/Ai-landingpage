@@ -1643,8 +1643,22 @@ body {
 }
 
 .cta-subline {
+  max-width: 42rem;
   font-size: clamp(16px, 2.2vw, 24px);
   line-height: 32px;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1200px) {
+  .cta-subline {
+    position: relative;
+    left: 50%;
+    width: max-content;
+    max-width: none;
+    font-size: 22px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
 }
 
 .cta-actions {

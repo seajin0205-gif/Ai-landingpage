@@ -4,18 +4,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { useCopy } from "@/components/i18n/LocaleProvider";
 import { Button } from "@/components/ui/Button";
 
-function CtaBody({ text }: { text: string }) {
-  const phrase = "work together right away";
-  const at = text.indexOf(phrase);
-  if (at === -1) return text;
-  return (
-    <>
-      {text.slice(0, at)}
-      <span className="whitespace-nowrap">{text.slice(at)}</span>
-    </>
-  );
-}
-
 export function CTA() {
   const cta = useCopy().cta;
   return (
@@ -52,8 +40,8 @@ export function CTA() {
               ))}
             </h2>
 
-            <p className="cta-subline mx-auto mt-8 max-w-2xl text-muted">
-              <CtaBody text={cta.body} />
+            <p className="cta-subline mx-auto mt-8 text-muted">
+              {cta.body}
             </p>
 
             <div className="cta-actions mt-12 sm:mt-14">
