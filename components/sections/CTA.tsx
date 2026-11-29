@@ -4,6 +4,17 @@ import { Reveal } from "@/components/motion/Reveal";
 import { useCopy } from "@/components/i18n/LocaleProvider";
 import { Button } from "@/components/ui/Button";
 
+function CtaBody({ text }: { text: string }) {
+  const breakAt = text.lastIndexOf("right");
+  if (breakAt === -1) return text;
+  return (
+    <>
+      {text.slice(0, breakAt)}
+      <span className="cta-subline-tail">{text.slice(breakAt)}</span>
+    </>
+  );
+}
+
 export function CTA() {
   const cta = useCopy().cta;
   return (
@@ -41,7 +52,7 @@ export function CTA() {
             </h2>
 
             <p className="cta-subline mx-auto mt-8 text-muted">
-              {cta.body}
+              <CtaBody text={cta.body} />
             </p>
 
             <div className="cta-actions mt-12 sm:mt-14">

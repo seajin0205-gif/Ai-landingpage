@@ -1649,13 +1649,17 @@ body {
   text-wrap: pretty;
 }
 
-@media (min-width: 1200px) {
+.cta-subline-tail {
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
   .cta-subline {
     position: relative;
     left: 50%;
     width: max-content;
-    max-width: none;
-    font-size: 22px;
+    max-width: calc(100vw - 48px);
+    font-size: clamp(17px, 1.45vw, 22px);
     white-space: nowrap;
     transform: translateX(-50%);
   }
