@@ -301,7 +301,7 @@ export const enCopy: Copy = {
       { text: "Take the next step.", accent: false },
       { text: "Start today.", accent: true },
     ],
-    body: "Chat, images, and automation on one platform. Setup takes about five minutes, and the whole team can work together right away.",
+    body: "Chat, images, and automation on one platform, so a five-minute setup lets the whole team work together right away.",
     primary: "Start the free trial",
     secondary: "Talk to sales",
     trustLabel: "Why teams start",
