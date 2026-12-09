@@ -8,21 +8,8 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  /** @deprecated Use variant="fade-up" */
-  direction?: "up" | "down" | "left" | "right" | "none";
   variant?: RevealVariant;
 };
-
-function resolveVariant(
-  variant?: RevealVariant,
-  direction?: RevealProps["direction"]
-): RevealVariant {
-  if (variant) return variant;
-  if (direction === "left") return "left";
-  if (direction === "right") return "right";
-  if (direction === "none") return "fade";
-  return "fade-up";
-}
 
 const variantClass: Record<RevealVariant, string> = {
   "fade-up": "reveal-up",
@@ -36,12 +23,10 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  direction,
-  variant,
+  variant = "fade-up",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const resolved = resolveVariant(variant, direction);
 
   useEffect(() => {
     const el = ref.current;
@@ -64,7 +49,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={`reveal ${variantClass[resolved]} ${visible ? "reveal-visible" : ""} ${className}`}
+      className={`reveal ${variantClass[variant]} ${visible ? "reveal-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

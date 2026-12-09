@@ -2,7 +2,7 @@ type PersonIllustrationProps = {
   className?: string;
 };
 
-export function PersonIllustrationMarketing({ className = "" }: PersonIllustrationProps) {
+function PersonIllustrationMarketing({ className = "" }: PersonIllustrationProps) {
   return (
     <svg
       viewBox="0 0 96 96"
@@ -41,7 +41,7 @@ export function PersonIllustrationMarketing({ className = "" }: PersonIllustrati
   );
 }
 
-export function PersonIllustrationOperations({ className = "" }: PersonIllustrationProps) {
+function PersonIllustrationOperations({ className = "" }: PersonIllustrationProps) {
   return (
     <svg
       viewBox="0 0 96 96"
@@ -90,7 +90,7 @@ export function PersonIllustrationOperations({ className = "" }: PersonIllustrat
   );
 }
 
-export function PersonIllustrationProduct({ className = "" }: PersonIllustrationProps) {
+function PersonIllustrationProduct({ className = "" }: PersonIllustrationProps) {
   return (
     <svg
       viewBox="0 0 96 96"

@@ -71,7 +71,7 @@ export function Navigation() {
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 bg-white/60 shadow-sm transition-colors hover:bg-white/90 lg:hidden"
             aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls={menuOpen ? "mobile-navigation" : undefined}
             onClick={() => setMenuOpen((open) => !open)}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>

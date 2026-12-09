@@ -3,7 +3,7 @@ type PreviewProps = {
   animate?: boolean;
 };
 
-export function ReportResultPreview({ className = "", animate = false }: PreviewProps) {
+function ReportResultPreview({ className = "", animate = false }: PreviewProps) {
   const bars = [42, 68, 55, 82, 61, 94, 78];
   const metrics = [
     { label: "전환율", value: "+18%", color: "text-neon-cyan" },
@@ -113,7 +113,7 @@ export function HeroBannerResultPreview({ className = "", animate = false, varia
   );
 }
 
-export function CalendarInvitePreview({ className = "", animate = false }: PreviewProps) {
+function CalendarInvitePreview({ className = "", animate = false }: PreviewProps) {
   const attendees = ["김", "이", "박", "최", "정"];
 
   return (
