@@ -49,14 +49,18 @@ export function FAQ() {
       <div className="mx-auto mt-12 max-w-3xl space-y-4">
         {faqs.map((item, index) => {
           const isOpen = openIndex === index;
+          const buttonId = `faq-question-${index}`;
+          const panelId = `faq-answer-${index}`;
           return (
             <Reveal key={item.question} variant="fade-up" delay={index * 60}>
               <div className={`faq-item faq-item-flat rounded-xl ${isOpen ? "faq-item-open" : ""}`}>
                 <button
+                  id={buttonId}
                   type="button"
                   className="flex w-full items-center justify-between gap-4 px-8 py-6 text-left text-base font-bold text-foreground sm:text-lg"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                 >
                   {item.question}
                   <span
@@ -80,6 +84,9 @@ export function FAQ() {
                   </span>
                 </button>
                 <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
                   className={`grid transition-all duration-300 ${
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}

@@ -37,6 +37,26 @@ const steps = [
   },
 ];
 
+function StepCopy({
+  item,
+  className = "",
+}: {
+  item: (typeof steps)[number];
+  className?: string;
+}) {
+  return (
+    <article className={className}>
+      <span className={`text-xs font-bold tracking-[0.15em] uppercase ${item.accent}`}>
+        Step {item.step}
+      </span>
+      <h3 className="mt-2 text-xl font-extrabold text-foreground lg:text-2xl">
+        {item.title}
+      </h3>
+      <p className="mt-3 text-base leading-[1.75] text-muted">{item.description}</p>
+    </article>
+  );
+}
+
 export function HowItWorks() {
   return (
     <Section id="how-it-works" className="section-rhythm-process" bordered>
@@ -72,17 +92,7 @@ export function HowItWorks() {
                         : "md:col-start-2 md:justify-start md:text-left"
                     }`}
                   >
-                    <article className="max-w-sm">
-                      <span className={`text-xs font-bold tracking-[0.15em] uppercase ${item.accent}`}>
-                        Step {item.step}
-                      </span>
-                      <h3 className="mt-2 text-xl font-extrabold text-foreground lg:text-2xl">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-base leading-[1.75] text-muted">
-                        {item.description}
-                      </p>
-                    </article>
+                    <StepCopy item={item} className="max-w-sm" />
                   </div>
 
                   <div className="absolute -left-[3.45rem] top-0 z-10 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
@@ -91,17 +101,7 @@ export function HowItWorks() {
                     </div>
                   </div>
 
-                  <article className="md:hidden">
-                    <span className={`text-xs font-bold tracking-[0.15em] uppercase ${item.accent}`}>
-                      Step {item.step}
-                    </span>
-                    <h3 className="mt-2 text-xl font-extrabold text-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-base leading-[1.75] text-muted">
-                      {item.description}
-                    </p>
-                  </article>
+                  <StepCopy item={item} className="md:hidden" />
                 </div>
               </Reveal>
             );

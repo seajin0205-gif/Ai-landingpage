@@ -12,9 +12,11 @@ export function useCountUp(
   useEffect(() => {
     if (!active) return;
 
+    let cancelled = false;
     const safeDuration = Math.max(duration, 1);
     let frame = requestAnimationFrame((start) => {
       const tick = (now: number) => {
+        if (cancelled) return;
         const progress = Math.min(1, (now - start) / safeDuration);
         const eased = 1 - Math.pow(1 - progress, 3);
         setValue(Math.round(target * eased));
@@ -23,7 +25,10 @@ export function useCountUp(
       tick(start);
     });
 
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, [active, target, duration]);
 
   return active ? value : 0;
@@ -44,6 +49,32 @@ function normalizePoints(data: number[], width: number, height: number, pad = 4)
 const LINE_CHART_WIDTH = 168;
 const LINE_CHART_HEIGHT = 56;
 const LINE_CHART_PAD = 6;
+
+function ChartGrid({
+  width,
+  height,
+  pad,
+}: {
+  width: number;
+  height: number;
+  pad: number;
+}) {
+  return (
+    <>
+      {[0.25, 0.5, 0.75].map((t) => (
+        <line
+          key={t}
+          x1={pad}
+          y1={pad + t * (height - pad * 2)}
+          x2={width - pad}
+          y2={pad + t * (height - pad * 2)}
+          stroke="rgba(255,255,255,0.06)"
+          strokeWidth="1"
+        />
+      ))}
+    </>
+  );
+}
 
 export function Sparkline({
   data,
@@ -72,17 +103,7 @@ export function Sparkline({
       className={`stat-sparkline stat-line-chart-variant ${active ? "stat-chart-active" : ""} ${className}`}
       aria-hidden
     >
-      {[0.25, 0.5, 0.75].map((t) => (
-        <line
-          key={t}
-          x1={pad}
-          y1={pad + t * (h - pad * 2)}
-          x2={w - pad}
-          y2={pad + t * (h - pad * 2)}
-          stroke="rgba(255,255,255,0.06)"
-          strokeWidth="1"
-        />
-      ))}
+      <ChartGrid width={w} height={h} pad={pad} />
       <path d={path} fill="none" stroke={color} strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={lastPoint.x} cy={lastPoint.y} r="3" fill={color} className="stat-chart-dot" />
     </svg>
@@ -121,17 +142,7 @@ export function MiniLineChart({
       className={`stat-line-chart stat-line-chart-variant ${active ? "stat-chart-active" : ""} ${className}`}
       aria-hidden
     >
-      {[0.25, 0.5, 0.75].map((t) => (
-        <line
-          key={t}
-          x1={pad}
-          y1={pad + t * (h - pad * 2)}
-          x2={w - pad}
-          y2={pad + t * (h - pad * 2)}
-          stroke="rgba(255,255,255,0.06)"
-          strokeWidth="1"
-        />
-      ))}
+      <ChartGrid width={w} height={h} pad={pad} />
       <path d={area} fill={fillColor} />
       <path d={line} fill="none" stroke={color} strokeWidth="2.25" strokeLinecap="round" />
     </svg>

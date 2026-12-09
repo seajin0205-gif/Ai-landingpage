@@ -130,7 +130,7 @@ export function TeamSecurity() {
               block.reversed ? "lg:[&>*:first-child]:order-2" : ""
             }`}
           >
-            <Reveal direction={block.reversed ? "right" : "left"} delay={index * 60}>
+            <Reveal variant={block.reversed ? "right" : "left"} delay={index * 60}>
               <div className={block.reversed ? "lg:pl-4" : "lg:pr-4"}>
                 <p className="text-sm font-bold tracking-[0.1em] text-neon-cyan uppercase">
                   {block.label}
@@ -157,7 +157,7 @@ export function TeamSecurity() {
               </div>
             </Reveal>
 
-            <Reveal direction={block.reversed ? "left" : "right"} delay={index * 60 + 80}>
+            <Reveal variant={block.reversed ? "left" : "right"} delay={index * 60 + 80}>
               <div className="split-visual">
                 <div className="grid-pattern">
                   {block.visual === "collab" ? <CollabVisual /> : <SecurityVisual />}
