@@ -1,48 +1,42 @@
-# Nexus AI Landing Page
+# Nexus AI
 
-Nexus AI 랜딩 페이지입니다. AI 챗봇, 이미지 생성, 업무 자동화를 소개하는 Next.js 사이트입니다.
+A landing page for an AI workspace where chat, image generation, and team automation stay in one place.
 
-## 시작하기
+<img src="docs/hero.png" alt="Nexus AI hero, with the workspace headline and a live product demo" width="1200">
+
+<img src="docs/workspace.png" alt="Nexus AI workspace preview, with chat, image output, and an automation step" width="1200">
+
+## Features
+
+- React and TypeScript UI/UX implementation of the Korean and English marketing site
+- Interactive interfaces for the language switch, product sandbox, and workspace demo
+- Responsive design from the hero through features, pricing, and the case study
+- SVG/Charts and in-page demo panels, built as visual-to-code sections of the live layout
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-[http://localhost:3000](http://localhost:3000)에서 확인할 수 있습니다.
+Open http://localhost:3000. The Korean site is at `/`, and the English site is at `/en`.
 
-## 언어별 최신본
+## Pages
 
-| | 한글 | 영문 |
+| | Korean | English |
 | --- | --- | --- |
-| 웹사이트 | `/` | `/en` |
-| 포트폴리오 케이스 스터디 | `/portfolio` | `/en/portfolio` |
+| Website | `/` | `/en` |
+| Case study | `/portfolio` | `/en/portfolio` |
 
-웹사이트는 같은 화면을 `messages/ko.ts`와 `messages/en.ts`로 보여 줍니다. 케이스 스터디는 정적 HTML이며, 한글은 `/portfolio`, 영문은 `/en/portfolio`에서 엽니다.
+The site reads copy from `messages/ko.ts` and `messages/en.ts`. The case studies are static pages.
 
-## 프로젝트 구조
+## Project structure
 
 ```
-app/                 # Next.js App Router
-                       # / · /en 웹사이트, /portfolio · /en/portfolio 케이스 스터디
-messages/            # 웹사이트 한글·영문 카피
-components/
-  landing/           # 언어를 받아 랜딩을 그리는 페이지
-  sections/          # 랜딩 섹션 (Hero, Features, Pricing, Integrations 등)
-  effects/           # 데모 UI, 배경, 차트
-  layout/            # 공통 레이아웃
-  motion/            # 스크롤/모션 훅
-  ui/                # 버튼, 로고, 아이콘
-public/              # 정적 자산 (로고)
-portfolio/           # 한글 UX 케이스 스터디
-portfolio/en/        # 영문 UX 케이스 스터디
-```
-
-## 스크립트
-
-```bash
-npm run dev      # 개발 서버
-npm run build    # 프로덕션 빌드
-npm run start    # 빌드 결과 실행
-npm run lint     # ESLint
+app/            Next.js routes for /, /en, /portfolio, and /en/portfolio
+messages/       Korean and English copy
+components/     landing, sections, effects, layout, motion, and ui
+portfolio/      Korean case study
+portfolio/en/   English case study
 ```
